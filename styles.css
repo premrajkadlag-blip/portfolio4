@@ -1,0 +1,66 @@
+/* FILE: styles.css */
+
+/* Basic Reset & Typography */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+:root {
+  --bg: #f9fafb;
+  --text: #111827;
+  --accent: #2563eb;
+}
+[data-theme="dark"] {
+  --bg: #111827;
+  --text: #f9fafb;
+  --accent: #3b82f6;
+}
+
+a { color: var(--accent); }
+.container { max-width: 960px; margin: auto; padding: 1rem; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.skip-link { position: absolute; left: -999px; top: auto; }
+.skip-link:focus { left: 0; }
+
+/* Hero */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; padding: 2rem 0; }
+.hero-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
+.hero-text { flex: 1; }
+.headline { font-weight: 600; color: var(--accent); }
+.summary { margin: 1rem 0; line-height: 1.5; }
+.btn {
+  background: var(--accent); color: white; padding: 0.5rem 1rem; border-radius: 4px; text-decoration: none;
+}
+.social svg { width: 24px; height: 24px; color: var(--accent); }
+
+/* Projects & Cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.card { padding: 1rem; border: 1px solid #e5e7eb; border-radius: 8px; background: white; }
+[data-theme="dark"] .card { background: #1f2937; border-color: #374151; }
+
+/* Skills */
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-tags li { background: var(--accent); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; }
+
+/* Timeline */
+.timeline { border-left: 3px solid var(--accent); padding-left: 1rem; }
+.job { margin-bottom: 1.5rem; }
+.job time { font-size: 0.9rem; color: gray; }
+
+/* Contact */
+.contact form { display: flex; flex-direction: column; gap: 0.5rem; }
+.contact input, .contact textarea {
+  width: 100%; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 4px;
+}
+.contact button { background: var(--accent); color: white; padding: 0.5rem; border: none; border-radius: 4px; cursor: pointer; }
+
+/* Footer */
+.site-footer { text-align: center; padding: 1rem; font-size: 0.85rem; background: #f3f4f6; }
+[data-theme="dark"] .site-footer { background: #1f2937; }
+
+/* Animation */
+.fade-in { opacity: 0; transform: translateY(20px); animation: fadeUp 0.6s ease forwards; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
